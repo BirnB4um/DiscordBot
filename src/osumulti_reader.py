@@ -17,6 +17,7 @@ class OsuMultiReader():
         
         search_filter = {
             "public": True,  # default to only public lobbies
+            "full": False,  # default to only not full lobbies
         }
         
         filter_str = filter_str or ""
@@ -45,6 +46,12 @@ class OsuMultiReader():
                     del search_filter["public"]
                     continue
                 search_filter["public"] = value.lower() in ["true", "1", "yes"]
+                
+            elif key == "full":
+                if value.lower() == "all":
+                    del search_filter["full"]
+                    continue
+                search_filter["full"] = value.lower() in ["true", "1", "yes"]
                 
             elif key == "diff":
                 if "-" in value:
@@ -118,8 +125,14 @@ class OsuMultiReader():
             stars_str = f"★ {round(diff_range.get('min', 0), 1)} - {round(diff_range.get('max', 0), 1)}" # ⬤
             
             players = lobby.get("recent_participants", [])
+            player_limit = lobby.get("max_participants", None)
             player_flags = [f":flag_{p.get('country_code', '').lower()}:" for p in players if p.get("country_code")]
-            players_str = f"{len(players)} player(s)"
+            
+            if player_limit is not None:
+                players_str = f"{len(players)}/{player_limit} player(s)"
+            else:
+                players_str = f"{len(players)} player(s)"
+                
             if player_flags:
                 players_str += " " + " ".join(player_flags)
             

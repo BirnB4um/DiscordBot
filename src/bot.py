@@ -780,6 +780,7 @@ async def osu_lobbies(ctx, *filters):
                "**Available keys**:\n"
                "- country (comma-separated values, e.g. `country:de,us,fr`) -> sort and filter by how many players belong to list of countries\n"
                "- public (true/false/all, e.g., `public:true`) -> filter public/private/all lobbies. Defaults to true\n"
+               "- full (true/false/all, e.g., `full:all`) -> filter full lobbies. Defaults to false\n"
                "- diff (min-max star range, e.g., `diff:2.1-4.5` OR `diff:3.5`) -> filter if ranges overlap\n"
                "- playercount (min-max player count, e.g., `playercount:1-5` OR `playercount:3`) -> filter lobbies by player count\n"
                "- user (only return lobbies containing at least one of given users, e.g., `user:peppy` OR `user:peppy,BTMC`) -> filter lobbies by users\n"
